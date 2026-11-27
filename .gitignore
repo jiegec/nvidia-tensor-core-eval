@@ -1,0 +1,22 @@
+# Tool/build caches
+.cache/
+pyenv/
+out/
+.bsp/
+.metals/
+.vscode/
+__pycache__/
+*.pyc
+
+# Generated or machine-local artifacts
+generated/
+vectors/
+synth/
+impl/
+docs/
+.scratch/
+.refs/
+
+# Vivado / EDA noise
+*.jou
+*.log

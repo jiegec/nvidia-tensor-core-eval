@@ -1,0 +1,34 @@
+package build
+
+import mill._
+import mill.scalalib._
+
+object versions {
+  val chisel = "7.17.0"
+  val scala = "2.13.18"
+  val scalaTest = "3.2.19"
+}
+
+object tc extends ScalaModule {
+  def scalaVersion = versions.scala
+  def mvnDeps = Seq(
+    mvn"org.chipsalliance::chisel:${versions.chisel}"
+  )
+  def scalacPluginMvnDeps = Seq(
+    mvn"org.chipsalliance:::chisel-plugin:${versions.chisel}"
+  )
+  def scalacOptions = Seq(
+    "-deprecation",
+    "-feature",
+    "-unchecked",
+    "-language:reflectiveCalls"
+  )
+  def forkArgs = Seq("-Xmx12g", "-Xss64m")
+
+  object test extends ScalaTests with TestModule.ScalaTest {
+    def mvnDeps = Seq(
+      mvn"org.scalatest::scalatest:${versions.scalaTest}"
+    )
+    def forkArgs = Seq("-Xmx12g", "-Xss64m")
+  }
+}
